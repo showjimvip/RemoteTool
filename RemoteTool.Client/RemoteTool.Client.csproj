@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>Client</AssemblyName>
+    <RootNamespace>RemoteTool</RootNamespace>
+    <ApplicationIcon>..\icon.ico</ApplicationIcon>
+    <Version>1.0.0.5</Version>
+  </PropertyGroup>
+
+  <!-- 排除模板自动生成的文件 -->
+  <ItemGroup>
+    <Compile Remove="**\*.cs" />
+    <EmbeddedResource Remove="**\*.resx" />
+    <None Remove="**\Form1*" />
+    <None Remove="**\Program.cs" />
+  </ItemGroup>
+
+  <!-- 包含原代码源文件 -->
+  <ItemGroup>
+    <Compile Include="..\Client\Program.cs" Link="Program.cs" />
+    <Compile Include="..\Client\UnifiedForm.cs" Link="UnifiedForm.cs" />
+    <Compile Include="..\Client\RemoteForm.cs" Link="RemoteForm.cs" />
+    <Compile Include="..\Common\Wire.cs" Link="Common\Wire.cs" />
+    <Compile Include="..\Common\Json.cs" Link="Common\Json.cs" />
+    <Compile Include="..\Common\IconHelper.cs" Link="Common\IconHelper.cs" />
+    <Compile Include="..\Common\DesktopHelper.cs" Link="Common\DesktopHelper.cs" />
+    <Compile Include="..\Common\ScreenCapturer.cs" Link="Common\ScreenCapturer.cs" />
+    <Compile Include="..\Common\InputSimulator.cs" Link="Common\InputSimulator.cs" />
+    <Compile Include="..\Common\ClipboardHelper.cs" Link="Common\ClipboardHelper.cs" />
+    <Compile Include="..\Common\FileService.cs" Link="Common\FileService.cs" />
+    <Compile Include="..\Common\AssemblyInfo.Client.cs" Link="Common\AssemblyInfo.Client.cs" />
+    <Compile Include="..\Controlled\ControlledCore.cs" Link="ControlledCore.cs" />
+    <Compile Include="..\Controller\ControllerCore.cs" Link="ControllerCore.cs" />
+  </ItemGroup>
+
+</Project>

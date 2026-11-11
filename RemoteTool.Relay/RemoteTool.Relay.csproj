@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>RelayServer</AssemblyName>
+    <RootNamespace>RemoteTool</RootNamespace>
+    <ApplicationIcon>..\icon_ser.ico</ApplicationIcon>
+    <Version>1.0.0.3</Version>
+  </PropertyGroup>
+
+  <!-- 排除模板自动生成的文件 -->
+  <ItemGroup>
+    <Compile Remove="**\*.cs" />
+    <EmbeddedResource Remove="**\*.resx" />
+    <None Remove="**\Form1*" />
+    <None Remove="**\Program.cs" />
+  </ItemGroup>
+
+  <!-- 包含原代码源文件 -->
+  <ItemGroup>
+    <Compile Include="..\RelayServer\Program.cs" Link="Program.cs" />
+    <Compile Include="..\Common\Wire.cs" Link="Common\Wire.cs" />
+    <Compile Include="..\Common\Json.cs" Link="Common\Json.cs" />
+    <Compile Include="..\Common\IconHelper.cs" Link="Common\IconHelper.cs" />
+    <Compile Include="..\Common\AssemblyInfo.Server.cs" Link="Common\AssemblyInfo.Server.cs" />
+    <Compile Include="..\Relay\RelayCore.cs" Link="RelayCore.cs" />
+    <Compile Include="..\Relay\RelayForm.cs" Link="RelayForm.cs" />
+  </ItemGroup>
+
+</Project>

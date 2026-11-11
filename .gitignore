@@ -1,0 +1,18 @@
+# 编译产物
+bin/
+obj/
+bin-*/
+obj-*/
+publish/
+publish-*/
+
+# 可执行文件与调试符号
+*.exe
+*.pdb
+*.dll
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
