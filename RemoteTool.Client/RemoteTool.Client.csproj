@@ -10,7 +10,7 @@
     <AssemblyName>Client</AssemblyName>
     <RootNamespace>RemoteTool</RootNamespace>
     <ApplicationIcon>..\icon.ico</ApplicationIcon>
-    <Version>1.0.0.5</Version>
+    <Version>1.0.0.6</Version>
   </PropertyGroup>
 
   <!-- 排除模板自动生成的文件 -->

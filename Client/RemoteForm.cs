@@ -175,7 +175,7 @@ namespace RemoteTool.ClientUI
             // Progress bar at bottom.
             var progPanel = new Panel { Dock = DockStyle.Bottom, Height = 30, Padding = new Padding(6, 5, 6, 5) };
             _progressLabel = new Label { Dock = DockStyle.Left, Width = 330, TextAlign = ContentAlignment.MiddleLeft, Text = "就绪" };
-            _progress = new ProgressBar { Dock = DockStyle.Fill, Style = ProgressBarStyle.Continuous };
+            _progress = new ProgressBar { Dock = DockStyle.Fill, Style = ProgressBarStyle.Continuous, Visible = false };
             _btnPause = new Button { Text = "暂停", Dock = DockStyle.Right, Width = 64, Enabled = false };
             _btnCancel = new Button { Text = "取消", Dock = DockStyle.Right, Width = 64, Enabled = false };
             progPanel.Controls.Add(_progress);
@@ -388,6 +388,7 @@ namespace RemoteTool.ClientUI
             _transferName = name;
             _transferStart = DateTime.Now;
             _transferring = true;
+            _progress.Visible = true;
             _progress.Style = ProgressBarStyle.Continuous;
             _progress.Value = 0;
             _progressLabel.Text = action + " " + name + " ...";
@@ -399,6 +400,7 @@ namespace RemoteTool.ClientUI
         private void EndTransfer()
         {
             _transferring = false;
+            _progress.Visible = false;
             _btnPause.Text = "暂停";
             _btnPause.Enabled = false;
             _btnCancel.Enabled = false;
